@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GitHub Uploader</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Loading -->
+    <div id="loadingScreen" style="display:none;">
+        <div class="loader-container">
+            <div class="loader"></div>
+            <p id="loadingText"><i class="fas fa-spinner fa-spin"></i> Memuat...</p>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="nav-brand">
+                    <i class="fab fa-github"></i>
+                    <span>Uploader</span>
+                </a>
+                <div class="nav-links">
+                    <a href="#" class="active"><i class="fas fa-cloud-upload-alt"></i> Upload</a>
+                    <a href="#"><i class="fas fa-history"></i> Riwayat</a>
+                    <a href="#"><i class="fas fa-cog"></i> Pengaturan</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div id="userNav">
+                    <span id="userNameNav">Belum Login</span>
+                    <button id="loginBtnNav" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <button id="logoutBtnNav" class="btn-danger" style="display:none;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN ===== -->
+    <div class="container">
+        <div class="app-layout">
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+                <!-- Profile -->
+                <div class="sidebar-card">
+                    <div class="user-profile" id="userProfile">
+                        <div class="avatar-placeholder" id="avatarPlaceholder">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-info">
+                            <span id="sidebarUsername">Belum Login</span>
+                            <span id="sidebarStatus" class="status-offline">
+                                <i class="fas fa-circle"></i> Offline
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repository -->
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Repository</span>
+                    </div>
+                    <div class="sidebar-menu">
+                        <button id="listReposSidebar" class="sidebar-btn" disabled>
+                            <i class="fas fa-list"></i> Daftar Repo
+                        </button>
+                        <button id="refreshRepos" class="sidebar-btn" disabled>
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="sidebar-card">
+                    <div class="sidebar-header">
+                        <i class="fas fa-tools"></i>
+                        <span>Tools</span>
+                    </div>
+                    <div class="sidebar-menu">
+                        <button class="sidebar-btn" id="clearFiles">
+                            <i class="fas fa-trash-alt"></i> Bersihkan
+                        </button>
+                        <button class="sidebar-btn" id="viewOnGithub">
+                            <i class="fab fa-github"></i> Buka Repo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Storage -->
+                <div class="sidebar-card">
+                    <div class="storage-info">
+                        <i class="fas fa-database"></i>
+                        <span id="storageInfo">0 file</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CONTENT -->
+            <main class="main-content">
+                <!-- Status Bar -->
+                <div id="loginStatus" class="status-bar">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="statusText">Belum login. Silakan login dengan GitHub.</span>
+                </div>
+
+                <!-- Config -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Konfigurasi Repository</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Owner</label>
+                            <input type="text" id="owner" placeholder="Username" readonly />
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-code-branch"></i> Repository</label>
+                            <div class="input-group">
+                                <input type="text" id="repo" placeholder="nama-repo" />
+                                <button id="listReposBtn" class="btn-icon" disabled>
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-code-branch"></i> Branch</label>
+                            <input type="text" id="branch" value="main" />
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-folder"></i> Folder</label>
+                            <input type="text" id="path" placeholder="Kosongkan untuk root" />
+                        </div>
+                    </div>
+                    <div id="repoList" class="repo-list" style="display:none;"></div>
+                </div>
+
+                <!-- Upload -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3>Upload File</h3>
+                    </div>
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <p class="drop-text">Drag & drop file/folder di sini</p>
+                        <p class="drop-sub">atau</p>
+                        <div class="btn-group">
+                            <button id="selectFilesBtn" class="btn-secondary">
+                                <i class="fas fa-file"></i> Pilih File
+                            </button>
+                            <button id="selectFolderBtn" class="btn-secondary">
+                                <i class="fas fa-folder"></i> Pilih Folder
+                            </button>
+                        </div>
+                        <input type="file" id="fileInput" multiple style="display:none" />
+                        <input type="file" id="folderInput" multiple webkitdirectory style="display:none" />
+                    </div>
+                </div>
+
+                <!-- File List -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <i class="fas fa-list-ul"></i>
+                        <h3>Daftar File</h3>
+                        <span id="fileCount" class="badge">0 file</span>
+                    </div>
+                    <ul id="fileItems">
+                        <li class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <span>Belum ada file</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Upload Button -->
+                <button id="uploadBtn" disabled>
+                    <i class="fas fa-upload"></i> Upload ke GitHub
+                </button>
+
+                <!-- Progress -->
+                <div class="content-card">
+                    <div class="progress-bar" id="progressBar">
+                        <div id="progressFill" style="width:0%"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span id="progressText">0%</span>
+                        <span id="progressDetail"><i class="fas fa-file"></i> 0 / 0</span>
+                    </div>
+                    <div id="logOutput">
+                        <div class="log-info">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Siap digunakan</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div id="repoModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div class="modal-header">
+                <i class="fas fa-list"></i>
+                <h2>Pilih Repository</h2>
+            </div>
+            <div id="repoModalList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
