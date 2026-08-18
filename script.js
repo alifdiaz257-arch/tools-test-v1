@@ -1,5 +1,5 @@
 // ===== KONFIGURASI =====
-const GITHUB_CLIENT_ID = 'Ov23liXp7QY8EUp8JwJj';
+const GITHUB_CLIENT_ID = 'Ov23liXjMHvkz0WsiMOI';
 const REDIRECT_URI = window.location.origin + window.location.pathname;
 
 // ===== ELEMEN DOM =====
