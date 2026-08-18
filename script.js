@@ -1,6 +1,6 @@
 // ===== KONFIGURASI =====
-const GITHUB_CLIENT_ID = 'Ov23liXjMHvkz0WsiMOI';
-const REDIRECT_URI = window.location.origin + window.location.pathname;
+const GITHUB_CLIENT_ID = 'Ov23lieqzd0JKfmMjhgd';
+const REDIRECT_URI = 'https://tools-test-v1.vercel.app/api/auth';
 
 // ===== ELEMEN DOM =====
 const ownerInput = document.getElementById('owner');
